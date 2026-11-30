@@ -43,7 +43,7 @@
   .hero{ font-size:104px; line-height:1.05; font-weight:800; letter-spacing:-.02em; margin:0; color:var(--fg); }
   .mark{ color:var(--acc); }
 
-  .who{ font-size:46px; line-height:1.45; color:var(--fg); margin:0 0 34px; font-weight:500; }
+  .who{ font-size:40px; line-height:1.45; color:var(--fg); margin:0 0 30px; font-weight:500; }
   .why{ font-size:42px; line-height:1.5; color:var(--dim); margin:26px 0 0; }
   .hl{ color:var(--fg); font-weight:700; border-bottom:4px solid var(--acc); padding-bottom:1px; }
 
@@ -99,7 +99,8 @@
   .next .v{ font-weight:800; }
 
   .p3grid{ display:grid; grid-template-columns:520px 1fr; gap:56px; align-items:start; width:100%; }
-  .imgwrap{ position:relative; width:520px; }
+  .imgwrap{ position:relative; width:520px; background-repeat:no-repeat; background-position:center; background-size:contain; }
+  .imgwrap.img34{ aspect-ratio:3 / 4; border-radius:12px; border:1px solid var(--line); }
   .imgwrap img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid var(--line); }
   .stamp{
     position:absolute; z-index:5; transform:rotate(-7deg);
@@ -126,7 +127,7 @@
           <p class="cap">我家的瓦斯爐</p>
         </div>
         <div class="copy">
-          <p class="who fragment" data-fragment-index="1">我是地表最強那間 AI 公司<br>前瞻應用中心的主管。</p>
+          <p class="who fragment" data-fragment-index="1">我是地表最強那間 AI 公司<br>前瞻應用中心的主管。<br>我的任務：<br>讓更多人第一次用到 AI。</p>
           <div class="fragment" data-fragment-index="2">
             <h1 class="hero">我選了<span class="mark">火爐</span></h1>
             <p class="why">家家都在用，一出事不是報修，<br>是<span class="hl">整個家沒了</span>。</p>
@@ -187,8 +188,7 @@
 
     <div class="main">
       <div class="p3grid">
-        <div class="imgwrap fragment" data-fragment-index="0">
-          <img src="圖/第3頁-第二輪四格分鏡.webp" alt="我第二輪帶去的四格分鏡">
+        <div class="imgwrap img34 fragment" data-fragment-index="0" style="background-image:url('圖/第3頁-第二輪四格分鏡.webp');">
           <div class="stamp fragment" data-fragment-index="2" style="top:36%; left:10%;">推翻</div>
         </div>
 
