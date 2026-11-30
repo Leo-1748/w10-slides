@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我選了火爐：三輪整理｜W10 動畫簡報</title>
+<link rel="stylesheet" href="reveal/dist/reveal.css">
+<style>
+  :root{
+    --ink:#07161C; --fg:#E9F3F3; --acc:#2FD9C4; --dim:#93ADB2;
+    --panel:rgba(233,243,243,.055);
+    --line:rgba(233,243,243,.16);
+    --line2:rgba(233,243,243,.3);
+  }
+  html,body{ background:var(--ink); margin:0; }
+  .reveal{ font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--fg); }
+
+  .reveal .slides > section.pg{
+    flex-direction:column; overflow:hidden;
+    height:900px !important; box-sizing:border-box;
+    padding:46px 96px 32px; text-align:left;
+    background:
+      radial-gradient(52% 62% at 84% 38%, rgba(47,217,196,.13), transparent 72%),
+      var(--ink);
+  }
+  .reveal .slides > section.pg.present{ display:flex !important; }
+
+  .hd{ display:flex; justify-content:space-between; align-items:center;
+       flex:0 0 auto; padding-bottom:10px; margin-bottom:18px;
+       border-bottom:1px solid var(--line); }
+  .tag{ font-size:36px; line-height:1.2; letter-spacing:.14em; color:var(--acc); font-weight:600; }
+  .tag::before{ content:""; display:inline-block; width:44px; height:2px;
+                background:var(--acc); vertical-align:middle; margin-right:18px; }
+  .pno{ font-size:36px; line-height:1.2; color:var(--dim); letter-spacing:.08em;
+        font-variant-numeric:tabular-nums; }
+
+  .main{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+  .ft{ flex:0 0 auto; display:flex; justify-content:space-between; align-items:center;
+       border-top:1px solid var(--line); padding-top:10px; margin-top:14px;
+       font-size:36px; line-height:1.2; color:var(--dim); letter-spacing:.04em; }
+
+  h1.t{ font-size:72px; line-height:1.12; font-weight:800; letter-spacing:-.02em; margin:0; color:var(--fg); }
+  .hero{ font-size:104px; line-height:1.05; font-weight:800; letter-spacing:-.02em; margin:0; color:var(--fg); }
+  .mark{ color:var(--acc); }
+
+  .who{ font-size:46px; line-height:1.45; color:var(--fg); margin:0 0 34px; font-weight:500; }
+  .why{ font-size:42px; line-height:1.5; color:var(--dim); margin:26px 0 0; }
+  .hl{ color:var(--fg); font-weight:700; border-bottom:4px solid var(--acc); padding-bottom:1px; }
+
+  .lbl{ font-size:36px; line-height:1.2; font-weight:700; color:var(--acc); letter-spacing:.08em; margin:0; }
+  .lbl::before{ content:""; display:inline-block; width:8px; height:8px; border-radius:50%;
+                background:var(--acc); margin-right:14px; vertical-align:middle; }
+  .note{ font-size:38px; line-height:1.5; color:var(--dim); margin:0; }
+
+  .art{ justify-self:center; width:560px; flex:0 0 auto; }
+  .art img{ width:100%; height:auto; display:block; border-radius:14px;
+            border:1px solid var(--line); }
+  .cap{ font-size:36px; line-height:1.3; color:var(--dim); margin:10px 0 0; text-align:center; }
+
+  .p1grid{ display:grid; grid-template-columns:1fr 620px; align-items:center; gap:60px; width:100%; }
+  .copy{ min-width:0; }
+
+  .quote{ font-size:58px; line-height:1.4; font-weight:700; letter-spacing:-.01em; margin:0; color:var(--fg); }
+  .quote.sm{ font-size:48px; line-height:1.45; font-weight:600; }
+
+  .divider{ height:1px; background:var(--line2); margin:38px 0; }
+
+  .cluster{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+  .cluster .q{ display:flex; align-items:center; justify-content:center; text-align:center;
+    font-size:36px; line-height:1.4; font-weight:700; color:var(--fg);
+    border:1px solid var(--line2); background:var(--panel); border-radius:12px;
+    padding:16px 18px; min-height:120px; box-sizing:border-box; }
+  .down{ text-align:center; font-size:40px; line-height:1; color:var(--acc); margin:14px 0 16px; }
+  .insight{ font-size:52px; line-height:1.3; font-weight:800; letter-spacing:-.015em; margin:10px 0 0; color:var(--fg); }
+  .hmw{ font-size:38px; line-height:1.5; margin:10px 0 0; color:var(--fg); }
+  .hmw .u{ border-bottom:4px solid var(--acc); padding-bottom:1px; }
+
+  .roles{ display:flex; flex-direction:column; gap:14px; }
+  .role{ display:grid; grid-template-columns:160px 1fr; gap:24px; align-items:start; }
+  .rn{ font-size:40px; line-height:1.2; font-weight:800; color:var(--acc); letter-spacing:.06em; }
+  .rt{ font-size:38px; line-height:1.4; margin:0; font-weight:700; color:var(--fg); }
+  .re{ font-size:36px; line-height:1.35; margin:6px 0 0; color:var(--dim); }
+
+  .board{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:12px; }
+  .panel{ position:relative; background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:10px 10px; min-height:100px; box-sizing:border-box;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+  .panel .pn{ position:absolute; top:4px; left:12px; font-size:32px; line-height:1.1;
+    color:var(--acc); font-weight:800; }
+  .panel .pl{ font-size:36px; line-height:1.3; margin:0; text-align:center; color:var(--fg); }
+  .panel.mod{ border-color:var(--acc); border-width:2px; background:rgba(47,217,196,.1); }
+  .minihd{ font-size:36px; line-height:1.2; color:var(--dim); margin:18px 0 0; }
+
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:44px; margin-top:22px; }
+  .k{ font-size:36px; line-height:1.25; font-weight:700; color:var(--acc); letter-spacing:.06em; margin:0 0 4px; }
+  .v{ font-size:36px; line-height:1.45; margin:0; color:var(--fg); }
+  .v.dimtxt{ color:var(--dim); }
+  .next{ border-top:1px solid var(--line2); padding-top:14px; margin-top:16px; }
+  .next .v{ font-weight:800; }
+
+  .p3grid{ display:grid; grid-template-columns:520px 1fr; gap:56px; align-items:start; width:100%; }
+  .imgwrap{ position:relative; width:520px; }
+  .imgwrap img{ width:100%; height:auto; display:block; border-radius:12px; border:1px solid var(--line); }
+  .stamp{
+    position:absolute; z-index:5; transform:rotate(-7deg);
+    border:4px solid var(--acc); color:var(--acc); background:rgba(7,22,28,.92);
+    font-size:44px; line-height:1.1; font-weight:900; letter-spacing:.14em;
+    padding:2px 14px 6px; white-space:nowrap; border-radius:8px;
+  }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">第 1 頁　起點</div>
+      <div class="pno">1 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p1grid">
+        <div class="art fragment" data-fragment-index="0">
+          <img src="圖/第1頁-家電.webp" alt="我選的瓦斯爐">
+          <p class="cap">我家的瓦斯爐</p>
+        </div>
+        <div class="copy">
+          <p class="who fragment" data-fragment-index="1">我是地表最強那間 AI 公司<br>前瞻應用中心的主管。</p>
+          <div class="fragment" data-fragment-index="2">
+            <h1 class="hero">我選了<span class="mark">火爐</span></h1>
+            <p class="why">家家都在用，一出事不是報修，<br>是<span class="hl">整個家沒了</span>。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁約 25 秒。順序：先出火爐照片，再出身分，最後出現為什麼選它。
+      為什麼選它，出處：材料/W7設計開發報告（文字版）.txt「4. 選擇理由」——瓦斯爐的危險性與普及率，相較冷氣壞了只需修理，瓦斯爐意外會造成性命與家園毀滅。
+      照片：簡報/圖/第1頁-家電.webp，就是訪談那一台。
+    </aside>
+  </section>
+
+  <!-- 2 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">第 2 頁　去問（第一輪）</div>
+      <div class="pno">2 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="fragment" data-fragment-index="0">
+        <p class="lbl">我原本以為</p>
+        <p class="quote sm" style="margin-top:10px;">她最擔心的是忘記關火、瓦斯外洩。</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="fragment" data-fragment-index="1">
+        <p class="lbl">小安說</p>
+        <p class="quote" style="margin-top:12px; font-size:52px;">「我現在都先拿點香的長德興打火機去湊合著點。」</p>
+      </div>
+
+      <p class="fragment" data-fragment-index="2" style="margin-top:34px; font-size:40px; line-height:1.45; color:var(--fg); border-top:1px solid var(--line2); padding-top:22px;">
+        我沒被推翻，是被補了一塊：<span class="hl">我沒想到失靈的事。</span>
+      </p>
+    </div>
+
+    <div class="ft"><span>去問　AI 扮的小安</span><span>W7 島上</span></div>
+    <aside class="notes">
+      這一頁約 25 秒。順序：先出「我原本以為」，再出小安的原話，最後出那句話。
+      原話出處：材料/W7設計開發報告（文字版）.txt 一、使用者與處境（「我現在都先拿點香的長德興打火機去湊合著點」）。
+      「我原本以為」出處：同一份的「主管原本以為的」兩點（忘記關火與瓦斯外洩、火候術語）。
+      「我沒想到失靈的事」是他自己的話（同一份「跟原本以為的不一樣的地方」）。
+      這一輪沒被推翻，所以「我原本以為」不劃掉。
+    </aside>
+  </section>
+
+  <!-- 3 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">第 3 頁　去問、給他用（第二輪）</div>
+      <div class="pno">3 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p3grid">
+        <div class="imgwrap fragment" data-fragment-index="0">
+          <img src="圖/第3頁-第二輪四格分鏡.webp" alt="我第二輪帶去的四格分鏡">
+          <div class="stamp fragment" data-fragment-index="2" style="top:36%; left:10%;">推翻</div>
+        </div>
+
+        <div>
+          <div class="fragment" data-fragment-index="1">
+            <p class="lbl">同學說</p>
+            <p class="quote" style="margin-top:12px; font-size:52px;">「有人能在火關了後<br>還能繼續開心作菜?」</p>
+          </div>
+
+          <div class="fragment" data-fragment-index="2" style="margin-top:36px; border-top:1px solid var(--line2); padding-top:22px;">
+            <p class="lbl">被推翻的</p>
+            <p style="font-size:40px; line-height:1.45; margin:12px 0 0; color:var(--fg);">
+              第一格我畫的是忘記關火，他問的是：<span class="hl">火都關了，誰還開心得起來？</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>去問、給他用　一位同學</span><span>W8</span></div>
+    <aside class="notes">
+      這一頁約 25 秒。順序：先出分鏡照片，再出同學那句話，最後「推翻」蓋在第一格上。
+      原話出處：材料/I3840 W8 研究員手冊（第二輪） - 副本.txt 第 4 步問題二「他的疑問」（「有人能在火關了後 還能繼續開心作菜?」）。
+      被推翻的是第一格，出處：同一份第 4 步問題三（第一格不喜歡）與第 7 步問題一（「沒效的是第一格遇到麻煩時好像哪裡理解錯誤」）。
+      照片：簡報/圖/第3頁-第二輪四格分鏡.webp。
+    </aside>
+  </section>
+
+  <!-- 4 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">第 4 頁　給他用（第三輪）</div>
+      <div class="pno">4 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="p3grid" style="grid-template-columns:460px 1fr; gap:52px;">
+        <div class="imgwrap fragment" data-fragment-index="0" style="width:460px;">
+          <img src="圖/第4頁-第三輪四格分鏡.webp" alt="第三輪的四格分鏡，上面是他畫的一天">
+        </div>
+
+        <div>
+          <div class="fragment" data-fragment-index="1">
+            <p class="lbl">我替火爐裡的 AI 說</p>
+            <p class="quote" style="margin-top:12px; font-size:50px;">「你好，我是你的 AI 火爐助手。」</p>
+          </div>
+
+          <div class="fragment" data-fragment-index="2" style="margin-top:30px; border-top:1px solid var(--line2); padding-top:22px;">
+            <p class="lbl">他的第一句</p>
+            <p class="quote" style="margin-top:12px; font-size:54px;">「我要這甚麼 AI 幹嘛」</p>
+            <p style="font-size:38px; line-height:1.4; margin:14px 0 0; color:var(--dim);">說完，他自己扭開爐子的按鈕。</p>
+          </div>
+
+          <div class="fragment" data-fragment-index="3" style="margin-top:28px; border-top:1px solid var(--line2); padding-top:20px;">
+            <p style="font-size:40px; line-height:1.45; margin:0; color:var(--fg);">
+              差最多的一列：我以為他怕自己忘記關火，他說的是「哪有人放著火 自己先跑掉」——<span class="hl">他怪的是煮的人。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>給他用　替 AI 開口</span><span>W9 火爐前</span></div>
+    <aside class="notes">
+      這一頁約 25 秒。順序：先出照片（上面是他畫的一天，下面是四格分鏡），再出我替 AI 說的那句，再出他的第一句，最後出差最多的一列。
+      原話出處：材料/I3840 W9 研究員手冊（第三輪）他可能會擔心火有沒有關.txt 第 4 步問題一（「你好 我是你的AI火爐助手」→「我要這甚麼AI幹嘛」，他做了什麼：自己扭開爐子的按鈕）。
+      差最多的一列出處：同一份第 8 步四欄對照表，「我以為的」與「他說的」兩欄。
+      補充（他的判斷）：他說真正在意的是錢財，「一場火災即便保了命，但沒了錢跟沒命沒差別」，見 材料/我猜與根據.md。
+    </aside>
+  </section>
+
+  <!-- 5 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">第 5 頁　說清楚、想辦法</div>
+      <div class="pno">5 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="cluster">
+        <div class="q fragment" data-fragment-index="0">小安：「害我出門擔心有沒有關」</div>
+        <div class="q fragment" data-fragment-index="1">同學：「我可不想一出門 回來時 家沒了」</div>
+        <div class="q fragment" data-fragment-index="2">他：「做菜要用心<br>哪有人放著火 自己先跑掉」</div>
+      </div>
+
+      <div class="down fragment" data-fragment-index="3">↓</div>
+
+      <div class="fragment" data-fragment-index="4">
+        <p class="lbl">洞見</p>
+        <p class="insight">他其實是維持現狀：他可以接受改變生活，<br>但跟平時作息差太多，他一時間沒辦法接受。</p>
+      </div>
+
+      <div class="fragment" data-fragment-index="5" style="margin-top:26px; border-top:1px solid var(--line2); padding-top:20px;">
+        <p class="lbl">我們可以怎麼</p>
+        <p class="hmw">我們可以怎麼讓他<span class="u">更能接納火爐裡有 AI 的生活</span>？</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>說清楚、想辦法</span><span>三輪放在一起看</span></div>
+    <aside class="notes">
+      這一頁約 25 秒。三句原話從三個角落出現，往下收成洞見，再出「我們可以怎麼」。
+      三句原話出處：材料/I3840 W9 研究員手冊（第三輪）他可能會擔心火有沒有關.txt 第 8 步四欄對照表「小安說的」「同學說的」「他說的」三欄。
+      洞見與「我們可以怎麼」出處：同一份第 6 步問題一、問題二（他寫的原句是「他其實是維持現狀，因為從她會打給家人的那段話 她可以接受改變生活 但跟她平時作息變化過大的話 她沒辦法一時間接受」）。
+      他的補充：真正在意的是錢財，「一場火災即便保了命，但沒了錢跟沒命沒差別」，見 材料/我猜與根據.md。
+    </aside>
+  </section>
+
+  <!-- 6 -->
+  <section class="pg" data-auto-animate>
+    <div class="hd">
+      <div class="tag">第 6 頁　回頭看</div>
+      <div class="pno">6 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:20px;">三輪下來，我會了什麼</h1>
+
+      <div class="roles">
+        <div class="role fragment" data-fragment-index="0">
+          <div class="rn">夢想家</div>
+          <div>
+            <p class="rt">我會想到：一個人可能完全拒絕新東西、想保持原樣，那也是一種需求。</p>
+            <p class="re">證據：第三輪第 4 步，她說「你演的像是個一點都沒用的障礙物」。</p>
+          </div>
+        </div>
+        <div class="role fragment" data-fragment-index="1">
+          <div class="rn">設計師</div>
+          <div>
+            <p class="rt">我會照他的回饋，看哪裡可以改。</p>
+            <p class="re">證據：第二輪，他問「有人能在火關了後 還能繼續開心作菜?」，我後來覺得該改成檢查器具。</p>
+          </div>
+        </div>
+        <div class="role fragment" data-fragment-index="2">
+          <div class="rn">工匠</div>
+          <div>
+            <p class="rt">我會先把想法做成可以給人回饋的地方。</p>
+            <p class="re">證據：第一輪，我把火爐給弄成五群島。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment" data-fragment-index="3">
+        <p class="minihd">我現在的四格分鏡</p>
+        <div class="board">
+          <div class="panel" data-id="p1"><span class="pn">1</span><p class="pl">遇到麻煩</p></div>
+          <div class="panel" data-id="p2"><span class="pn">2</span><p class="pl">沒人在爐邊</p></div>
+          <div class="panel" data-id="p3"><span class="pn">3</span><p class="pl">關火加訊息</p></div>
+          <div class="panel" data-id="p4"><span class="pn">4</span><p class="pl">繼續作菜</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭看　三輪</span><span>三輪各一個證據</span></div>
+    <aside class="notes">
+      這一頁約 25 秒。夢想家、設計師、工匠一個一個出現，各帶一個證據。
+      三個角色與證據出處：材料/I3840 W9 研究員手冊（第三輪）他可能會擔心火有沒有關.txt 最後一頁「三輪回頭看」（夢想家第三輪第 4 步問題四、設計師第二輪第 4 步問題四、工匠第一輪五群島）。
+      三個證據來自不同的輪。四格分鏡留下來，下一頁要用同一組 data-id 讓第 2 格變形。
+    </aside>
+  </section>
+
+  <!-- 7 -->
+  <section class="pg" data-auto-animate>
+    <div class="hd">
+      <div class="tag">第 7 頁　回頭修改</div>
+      <div class="pno">7 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:18px;">我改了第 <span class="mark">2</span> 格</h1>
+
+      <div class="board" style="margin-top:0;">
+        <div class="panel" data-id="p1" style="min-height:130px;"><span class="pn">1</span><p class="pl">遇到麻煩</p></div>
+        <div class="panel mod" data-id="p2" style="min-height:130px;"><span class="pn">2</span><p class="pl">先看有沒有人在</p></div>
+        <div class="panel" data-id="p3" style="min-height:130px;"><span class="pn">3</span><p class="pl">關火加訊息</p></div>
+        <div class="panel" data-id="p4" style="min-height:130px;"><span class="pn">4</span><p class="pl">繼續作菜</p></div>
+      </div>
+
+      <div class="two">
+        <div>
+          <p class="k">原本</p>
+          <p class="v dimtxt">AI 只看到沒人在爐邊，就自己把火關掉。</p>
+          <p class="k" style="margin-top:14px;">改成</p>
+          <p class="v">先看有沒有人站在爐邊：有人在就先問一句，真的沒人才關火。</p>
+        </div>
+        <div>
+          <p class="k">為什麼</p>
+          <p class="v">因為她說「做菜要用心 哪有人放著火 自己先跑掉」——AI 要先確認人在不在，不能直接替她關。</p>
+          <div class="next fragment" data-fragment-index="0">
+            <p class="k">主管的下一步</p>
+            <p class="v">讓火爐偵測有沒有人站在爐邊，視情況關火。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭修改　第 2 格</span><span>7 / 7</span></div>
+    <aside class="notes">
+      這一頁約 25 秒。翻到這一頁時，只有第 2 格變形，其他三格不動（Auto-Animate，前後兩頁同一個 data-id）。
+      改第 2 格，出處：材料/I3840 W9 研究員手冊（第三輪）他可能會擔心火有沒有關.txt 第 7 步問題一（「下一版要改第二格長時間不在火爐旁」）。
+      為什麼對回哪一句原話：同一份第 8 步「他說的」那一欄（「做菜要用心 哪有人放著火 自己先跑掉」）。
+      主管的下一步：11/24 上台第二題他的回答，見 材料/上台被問的兩題.md。
+    </aside>
+  </section>
+
+</div></div>
+<script src="reveal/dist/reveal.js"></script>
+<script src="reveal/dist/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width:1600, height:900, margin:0, hash:true,
+    center:false, controls:false, progress:false,
+    transition:'fade', transitionSpeed:'fast',
+    autoAnimateDuration:0.9, autoAnimateEasing:'cubic-bezier(.6,.05,.2,1)',
+    plugins:[RevealNotes]
+  });
+</script>
+</body>
+</html>
